@@ -1,0 +1,179 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type UsuariosEntity {
+  id: ID!
+  nombre: String!
+  apellidos: String!
+  numero_documento: String!
+  tipo_usuario_id: Float!
+  tipo_persona_id: Float!
+  tipo_documento_id: Float!
+  tipo_voluntario_id: Float!
+  municipio_id: Float!
+  direccion: String
+  celular: String
+  imagen: String
+  correo: String!
+  dv: String
+  estado: Boolean!
+  rol: String
+  created_at: DateTime!
+  updated_at: DateTime!
+  auth: AuthEntity!
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+type AuthEntity {
+  id: ID!
+  usuarioId: Float!
+  password: String!
+  email: String!
+  created_at: DateTime!
+  updated_at: DateTime!
+  usuario: UsuariosEntity!
+}
+
+type AuthResponse {
+  access_token: String!
+  usuario: UsuariosEntity!
+}
+
+type MunicipiosEntity {
+  id: ID!
+  nombre: String!
+  created_at: DateTime!
+  updated_at: DateTime!
+}
+
+type MunicipiosResponse {
+  id: ID!
+  nombre: String!
+  created_at: DateTime!
+  updated_at: DateTime!
+}
+
+type EspeciesEntity {
+  id: ID!
+  nombre: String!
+  created_at: DateTime!
+  updated_at: DateTime!
+}
+
+type EspeciesResponse {
+  id: ID!
+  nombre: String!
+  created_at: DateTime!
+  updated_at: DateTime!
+}
+
+type SexoAnimalEntity {
+  id: ID!
+  nombre: String!
+  created_at: DateTime!
+  updated_at: DateTime!
+}
+
+type TamanoAnimalEntity {
+  id: ID!
+  nombre: String!
+  created_at: DateTime!
+  updated_at: DateTime!
+}
+
+type TipoEdadAnimalEntity {
+  id: ID!
+  nombre: String!
+  created_at: DateTime!
+  updated_at: DateTime!
+}
+
+type AnimalesEntity {
+  id: ID!
+  nombre: String!
+  especie_id: Float!
+  sexo_id: Float!
+  tamano_animal_id: Float!
+  tipo_edad_id: Float!
+  edad: Float!
+  peso: Float!
+  esta_desparasitado: Boolean!
+  esta_vacunado: Boolean!
+  esta_esterilizado: Boolean!
+  imagen_url: String
+  created_at: DateTime!
+  updated_at: DateTime!
+  municipio: MunicipiosEntity!
+  sexo: SexoAnimalEntity!
+  especie: EspeciesEntity!
+  tamanoAnimal: TamanoAnimalEntity!
+  tipoEdad: TipoEdadAnimalEntity!
+  animalAlbergues: [AnimalAlbergueEntity!]!
+  animalAlbergue: AnimalAlbergueEntity!
+}
+
+type AlberguesEntity {
+  id: ID!
+  nombre: String!
+  direccion: String!
+  telefono: String!
+  celular: String!
+  municipio_id: Float!
+  descripcion: String!
+  imagen: String!
+  tipo: Float!
+  email: String!
+  created_at: DateTime!
+  updated_at: DateTime!
+  animalAlbergues: [AnimalAlbergueEntity!]!
+}
+
+type AnimalAlbergueEntity {
+  id: ID!
+  animal_id: Float!
+  albergue_id: Float!
+  estado_id: Float
+  es_perdido: Boolean!
+  activo: Boolean!
+  created_at: DateTime!
+  updated_at: DateTime!
+  animal: AnimalesEntity!
+  albergue: AlberguesEntity!
+  estado: EstadoAnimalEntity
+}
+
+type EstadoAnimalEntity {
+  id: ID!
+  nombre: String!
+  created_at: DateTime!
+  updated_at: DateTime!
+}
+
+type Query {
+  s: AuthResponse!
+  municipios: [MunicipiosResponse!]!
+  especies: [EspeciesResponse!]!
+  sexoAnimal: [SexoAnimalEntity!]!
+  animales(filter: FilterAnimalInput!): [AnimalesEntity!]!
+}
+
+input FilterAnimalInput {
+  sexo_id: Int
+  especie_id: Int
+  municipio_id: Int
+  es_perdido: Boolean
+}
+
+type Mutation {
+  login(args: LoginInput!): AuthResponse!
+}
+
+input LoginInput {
+  email: String!
+  password: String!
+}
